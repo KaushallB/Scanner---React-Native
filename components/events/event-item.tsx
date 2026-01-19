@@ -5,7 +5,7 @@ const EventItem = ({ id, title, description }) => {
   return (
     <TouchableOpacity
       style={styles.card}
-      onPress={() => router.push('/scanner', { eventId: id })}
+      onPress={() => router.push('/scanner?eventId=' + id + '&title=' + encodeURIComponent(title) + '&description=' + encodeURIComponent(description))}
     >
       <Text style={styles.text}>{title}</Text>
       <Text style={styles.text}>{description}</Text>
