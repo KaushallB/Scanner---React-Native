@@ -1,13 +1,12 @@
 import EventList from "@/components/events/event-list";
+import { useNavigation } from "@react-navigation/native";
 import { StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const HomeScreen = () => {
+  const navigation = useNavigation();
   return (
     <SafeAreaView style={styles.screen}>
-      <View style={styles.homeBox}>
-        <Text style={styles.text}>Home</Text>
-      </View>
       <EventList />
     </SafeAreaView>
   );
@@ -20,10 +19,19 @@ const styles = StyleSheet.create({
   },
 
   homeBox: {
-    backgroundColor: "#444",
-    padding: 15,
     margin: 20,
     borderRadius: 10,
+    alignItems: "center",
+},
+
+  menuButton: {
+    alignSelf: "flex-start",
+    marginBottom: 10,
+  },
+
+  menuText: {
+    color: "white",
+    fontSize: 18,
   },
 
   text: {

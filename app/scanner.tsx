@@ -1,8 +1,9 @@
-import { useLocalSearchParams } from "expo-router";
+import { useRoute } from "@react-navigation/native";
 import { StyleSheet, Text, View } from "react-native";
 
 const Scanner = () => {
-  const { eventId, title, description } = useLocalSearchParams();
+  const route = useRoute();
+  const { eventId, title, description } = route.params || {};
 
   return (
     <View style={styles.screen}>
@@ -15,7 +16,7 @@ const Scanner = () => {
 
 const styles = StyleSheet.create({
   screen: {
-    padding: 20,
+    padding: 40,
   },
   text: {
     color: "white",
