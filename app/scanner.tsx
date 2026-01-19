@@ -1,9 +1,26 @@
-import { useRoute } from "@react-navigation/native";
+import { HeaderBackButton } from "@react-navigation/elements";
+import { useNavigation, useRoute } from "@react-navigation/native";
+import { useLayoutEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 const Scanner = () => {
   const route = useRoute();
+  const navigation = useNavigation();
+
   const { eventId, title, description } = route.params || {};
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerTitle: "New Title",
+      headerTitleAlign: "center",
+      headerLeft: () => (
+        <HeaderBackButton
+          tintColor="white"
+          onPress={() => navigation.goBack()}
+        />
+      ),
+    });
+  }, []);
 
   return (
     <View style={styles.screen}>
