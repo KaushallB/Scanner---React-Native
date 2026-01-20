@@ -1,13 +1,28 @@
 import EventList from "@/components/events/event-list";
 import { useNavigation } from "@react-navigation/native";
-import { StyleSheet, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const HomeScreen = () => {
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    const response = await fetch(
+      `${process.env.EXPO_PUBLIC_API_BASE_URL}/api/events/`,
+    );
+    const data = await response.json();
+    setData(data);
+  };
+
   const navigation = useNavigation();
   return (
     <SafeAreaView style={styles.screen}>
-      <EventList />
+      <EventList data={data} />
     </SafeAreaView>
   );
 };
@@ -22,7 +37,7 @@ const styles = StyleSheet.create({
     margin: 20,
     borderRadius: 10,
     alignItems: "center",
-},
+  },
 
   menuButton: {
     alignSelf: "flex-start",
