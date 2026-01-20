@@ -9,13 +9,13 @@ import {
 import { createStackNavigator } from "@react-navigation/stack";
 import { Image, Linking, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import HomeScreen from "../app/home-screen";
 import Scanner from "../app/scanner";
 import {
   homeNavOptions,
   ProfileNavOptions,
   scannerNavOptions,
 } from "./options";
+import HomeTabs from "./tabs";
 
 const Drawer = createDrawerNavigator();
 const Stack = createStackNavigator();
@@ -24,7 +24,7 @@ const HomeStack = () => (
   <Stack.Navigator>
     <Stack.Screen
       name="HomeScreen"
-      component={HomeScreen}
+      component={HomeTabs}
       options={homeNavOptions}
     />
   </Stack.Navigator>
@@ -77,7 +77,9 @@ export const MyDrawer = () => {
               onPress={() =>
                 Linking.openURL("https://kaushalbikramgajmer.com.np/")
               }
-              icon={() => <Ionicons name="information" size={22} color="white" />}
+              icon={() => (
+                <Ionicons name="information" size={22} color="white" />
+              )}
             />
           </SafeAreaView>
         );
@@ -102,7 +104,9 @@ export const MyDrawer = () => {
         component={ScannerStack}
         options={{
           title: "Scanner",
-          drawerIcon: () => <Ionicons name="qr-code-outline" size={22} color="white" />,
+          drawerIcon: () => (
+            <Ionicons name="qr-code-outline" size={22} color="white" />
+          ),
         }}
       />
       <Drawer.Screen
@@ -110,7 +114,9 @@ export const MyDrawer = () => {
         component={ProfileStack}
         options={{
           title: "Profile",
-          drawerIcon: () => <Ionicons name="person-outline" size={22} color="white" />,
+          drawerIcon: () => (
+            <Ionicons name="person-outline" size={22} color="white" />
+          ),
         }}
       />
     </Drawer.Navigator>
