@@ -1,12 +1,14 @@
 import EventList from "@/components/events/event-list";
 import { useNavigation } from "@react-navigation/native";
 import { useEffect, useState } from "react";
-import { StyleSheet } from "react-native";
+import { Button, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const HomeScreen = () => {
   const [data, setData] = useState([]);
   const [refresh, setRefresh] = useState(false);
+
+  const navigation = useNavigation();
 
   const handleRefresh = () => {
     console.log("rereshing");
@@ -30,9 +32,12 @@ const HomeScreen = () => {
     }
   };
 
-  const navigation = useNavigation();
   return (
     <SafeAreaView style={styles.screen}>
+      <Button
+        onPress={() => navigation.navigate("New Event")}
+        title="Add New Event"
+      />
       <EventList data={data} onRefresh={handleRefresh} />
     </SafeAreaView>
   );

@@ -1,3 +1,4 @@
+import NewEventScreen from "@/app/newscreen";
 import ProfileDetailScreen from "@/profiles/profile-details";
 import ProfileScreen from "@/profiles/profile-screen";
 import { Ionicons } from "@expo/vector-icons";
@@ -6,6 +7,7 @@ import {
   DrawerItem,
   DrawerItemList,
 } from "@react-navigation/drawer";
+import { HeaderBackButton } from "@react-navigation/elements";
 import { createStackNavigator } from "@react-navigation/stack";
 import { Image, Linking, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -27,6 +29,19 @@ const HomeStack = () => (
       component={HomeTabs}
       options={homeNavOptions}
     />
+    <Stack.Screen
+      name="New Event"
+      component={NewEventScreen}
+      options={({ navigation }) => ({
+        ...homeNavOptions(navigation),
+        headerLeft: () => (
+          <HeaderBackButton
+            tintColor="white"
+            onPress={() => navigation.goBack()}
+          />
+        ),
+      })}
+    />
   </Stack.Navigator>
 );
 
@@ -36,6 +51,11 @@ const ScannerStack = () => (
       name="ScannerScreen"
       component={Scanner}
       options={scannerNavOptions}
+    />
+    <Stack.Screen
+      name="New Event"
+      component={NewEven}
+      options={homeNavOptions}
     />
   </Stack.Navigator>
 );
@@ -77,7 +97,9 @@ export const MyDrawer = () => {
               onPress={() =>
                 Linking.openURL("https://kaushalbikramgajmer.com.np/")
               }
-              icon={() => <Ionicons name="information" size={22} color="white" />}
+              icon={() => (
+                <Ionicons name="information" size={22} color="white" />
+              )}
             />
           </SafeAreaView>
         );
