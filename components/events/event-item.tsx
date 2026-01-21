@@ -6,13 +6,18 @@ const EventItem = ({ id, name, description, qrCode }) => {
   return (
     <TouchableOpacity
       style={styles.card}
-      onPress={() =>
-        navigation.navigate("Scanner", {
-          eventId: id,
-          title: name,
-          description,
-        })
-      }
+      onPress={() => {
+        console.log("Navigating with params:", { eventId: id, name, description });
+        // Navigate to drawer level first, then to scanner
+        navigation.getParent()?.navigate("Scanner", {
+          screen: "ScannerScreen",
+          params: {
+            eventId: id,
+            name,
+            description,
+          }
+        });
+      }}
     >
       <View>
         <Text>{name}</Text>

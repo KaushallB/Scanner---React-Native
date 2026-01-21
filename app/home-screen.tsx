@@ -6,23 +6,34 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 const HomeScreen = () => {
   const [data, setData] = useState([]);
+  const [refresh, setRefresh] = useState(false);
+
+  const handleRefresh = () => {
+    console.log("rereshing");
+    setRefresh((prevState) => !prevState);
+  };
 
   useEffect(() => {
     fetchData();
-  }, []);
+  }, [refresh]);
 
   const fetchData = async () => {
-    const response = await fetch(
-      `${process.env.EXPO_PUBLIC_API_BASE_URL}/api/events/`,
-    );
-    const data = await response.json();
-    setData(data);
+    try {
+      const response = await fetch(
+        `${process.env.EXPO_PUBLIC_API_BASE_URL}/api/events/`,
+      );
+      const data = await response.json();
+      console.log("Data parsed:", data);
+      setData(data);
+    } catch (error) {
+      console.error("Fetch error:", error);
+    }
   };
 
   const navigation = useNavigation();
   return (
     <SafeAreaView style={styles.screen}>
-      <EventList data={data} />
+      <EventList data={data} onRefresh={handleRefresh} />
     </SafeAreaView>
   );
 };

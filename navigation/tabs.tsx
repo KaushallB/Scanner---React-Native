@@ -1,6 +1,6 @@
 import HomeScreen from "@/app/home-screen";
 import QrCode from "@/app/qr-code-screen";
-import ProfileDetailScreen from "@/profiles/profile-details";
+import ProfileScreen from "@/profiles/profile-screen";
 import { Ionicons } from "@expo/vector-icons";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 
@@ -43,7 +43,7 @@ const HomeTabs = () => {
         component={HomeScreen}
       />
       <Tab.Screen name="Qr-Code" component={QrCode} />
-      <Tab.Screen name="Profile" component={ProfileDetailScreen} />
+      <Tab.Screen name="Profile" component={ProfileScreen} />
     </Tab.Navigator>
   );
 };

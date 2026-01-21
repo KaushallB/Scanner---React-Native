@@ -71,15 +71,13 @@ export const MyDrawer = () => {
                 source={require("../assets/images/logo.png")}
               />
             </View>
-            <DrawerItemList {...props} />{" "}
+            <DrawerItemList {...props} />
             <DrawerItem
               label="More Info"
               onPress={() =>
                 Linking.openURL("https://kaushalbikramgajmer.com.np/")
               }
-              icon={() => (
-                <Ionicons name="information" size={22} color="white" />
-              )}
+              icon={() => <Ionicons name="information" size={22} color="white" />}
             />
           </SafeAreaView>
         );

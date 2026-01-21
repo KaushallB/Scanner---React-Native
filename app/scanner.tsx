@@ -7,11 +7,15 @@ const Scanner = () => {
   const route = useRoute();
   const navigation = useNavigation();
 
-  const { eventId, title, description } = route.params || {};
+  console.log("Scanner route params:", route.params);
+
+  const { eventId, name, description } = route.params || {};
+
+  console.log("Extracted params:", { eventId, name, description });
 
   useLayoutEffect(() => {
     navigation.setOptions({
-      headerTitle: "New Title",
+      headerTitle: name,
       headerTitleAlign: "center",
       headerLeft: () => (
         <HeaderBackButton
@@ -25,7 +29,7 @@ const Scanner = () => {
   return (
     <View style={styles.screen}>
       <Text style={styles.text}>This is event detail screen for {eventId}</Text>
-      <Text style={styles.text}>{title}</Text>
+      <Text style={styles.text}>{name}</Text>
       <Text style={styles.text}>{description}</Text>
     </View>
   );
@@ -37,7 +41,7 @@ const styles = StyleSheet.create({
   },
   text: {
     color: "white",
-    fontSize: 20,
+    fontSize: 14,
   },
 });
 
