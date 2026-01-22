@@ -1,19 +1,21 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Text } from "react-native";
 
-export const homeNavOptions = ({ navigation }) => {
+type NavParam = { navigation?: any };
+
+export const homeNavOptions = ({ navigation }: NavParam) => {
   return {
     headerTintColor: "#cbd5e1",
     headerStyle: { backgroundColor: "#05172a" },
     headerTitle: "Home",
-    headerTitleAlign: "center",
+    headerTitleAlign: 'center' as const,
 
     headerRight: () => (
       <Ionicons
         name="menu-outline"
         size={32}
         color="white"
-        onPress={() => navigation.toggleDrawer()}
+        onPress={() => navigation?.toggleDrawer?.()}
       />
     ),
 
@@ -23,17 +25,18 @@ export const homeNavOptions = ({ navigation }) => {
   };
 };
 
-export const ProfileNavOptions = ({ navigation }) => {
+export const ProfileNavOptions = ({ navigation }: NavParam) => {
   return {
     headerTintColor: "#cbd5e1",
     headerStyle: { backgroundColor: "#05172a" },
     headerTitle: 'Profiles',
+    headerTitleAlign: 'center' as const,
     headerRight: () => (
       <Ionicons
         name="menu-outline"
         size={32}
         color="white"
-        onPress={() => navigation.toggleDrawer()}
+        onPress={() => navigation?.toggleDrawer?.()}
       />
     ),
     headerLeft: () => (
@@ -42,17 +45,18 @@ export const ProfileNavOptions = ({ navigation }) => {
   };
 };
 
-export const scannerNavOptions = ({ navigation }) => {
+export const scannerNavOptions = ({ navigation }: NavParam) => {
   return {
     headerTintColor: "#cbd5e1",
     headerStyle: { backgroundColor: "#05172a" },
     headerTitle: 'Scanner',
+    headerTitleAlign: 'center' as const,
     headerRight: () => (
       <Ionicons
         name="menu-outline"
         size={32}
         color="white"
-        onPress={() => navigation.toggleDrawer()}
+        onPress={() => navigation?.toggleDrawer?.()}
       />
     ),
     headerLeft: () => (

@@ -1,14 +1,19 @@
 import { useState } from "react";
-import { Button, StyleSheet, TextInput, View, Text, TouchableOpacity, Alert } from "react-native";
+import {
+  Alert,
+  Button,
+  StyleSheet,
+  TextInput,
+  View
+} from "react-native";
 
 const NewEventScreen = () => {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const [date, setDate] = useState(new Date());
-
+  const [date, setDate] = useState("");
 
   const handleAddEvent = async () => {
-    const d = date.toISOString().slice(0, 10);
+    const d = date ? (new Date(date)).toISOString().slice(0, 10) : new Date().toISOString().slice(0,10);
 
     const data = {
       name,
@@ -29,7 +34,7 @@ const NewEventScreen = () => {
       );
 
       const res = await response.json();
-      Alert.alert('Success', 'Event added successfully!');
+      Alert.alert("Success", "Event added successfully!");
       console.log(res);
     } catch (error) {
       console.error("Error adding event:", error);
@@ -52,9 +57,9 @@ const NewEventScreen = () => {
         style={styles.input}
       />
       <TextInput
-        value={date.toLocaleString()}
-        onChangeText={setDate}
-        placeholder="Date"
+        value={date}
+        onChangeText={(text) => setDate(text)}
+        placeholder="Date (YYYY-MM-DD)"
         style={styles.input}
       />
       <Button onPress={handleAddEvent} title="Add" />
@@ -75,7 +80,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   text: {
-    color: 'white';
+    color: "white",
   },
 });
 

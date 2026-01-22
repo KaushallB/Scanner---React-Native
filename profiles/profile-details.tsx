@@ -4,10 +4,10 @@ import { useLayoutEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 const ProfileDetailScreen = () => {
-  const route = useRoute();
-  const navigation = useNavigation();
+  const route = useRoute<any>();
+  const navigation = useNavigation<any>();
 
-  const { profileId } = route.params 
+  const profileId = route.params?.profileId;
 
   useLayoutEffect(() => {
     navigation.setOptions({

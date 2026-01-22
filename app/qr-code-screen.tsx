@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View, Button, TouchableOpacity } from "react-native";
 import { CameraView, CameraType, useCameraPermissions } from 'expo-camera';
 import { useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 
 const QrCode = () => {
    const [facing, setFacing] = useState<CameraType>('back');
@@ -22,7 +23,7 @@ const QrCode = () => {
     );
   }
 
-  const handleBarCodeScanned = ({ type, data }) => {
+  const handleBarCodeScanned = ({ type, data }: { type: string; data: string }) => {
     setScanned(true);
     alert(`Bar code with type ${type} and data ${data} has been scanned!`);
   };
@@ -42,7 +43,7 @@ const QrCode = () => {
       />
       <View style={styles.buttonContainer}>
         <TouchableOpacity style={styles.button} onPress={toggleCameraFacing}>
-          <Text style={styles.text}>Flip Camera</Text>
+          <Ionicons name="camera-reverse" size={32} color="white" />
         </TouchableOpacity>
       </View>
     </View>

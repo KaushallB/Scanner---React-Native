@@ -2,8 +2,10 @@ import { FlatList, View } from "react-native";
 import { RefreshControl } from "react-native-gesture-handler";
 import EventItem from "./event-item";
 
-const EventList = ({ data, onRefresh }) => {
-  const renderItem = ({ item }) => {
+type EventListProps = { data: any[]; onRefresh?: () => void };
+
+const EventList = ({ data, onRefresh }: EventListProps) => {
+  const renderItem = ({ item }: { item: any }) => {
     return (
       <EventItem
         id={item.id}
@@ -17,7 +19,7 @@ const EventList = ({ data, onRefresh }) => {
     <View>
       <FlatList
         data={data}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => String(item.id)}
         renderItem={renderItem}
         refreshControl={
           <RefreshControl refreshing={false} onRefresh={onRefresh} />

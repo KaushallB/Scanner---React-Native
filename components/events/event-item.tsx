@@ -1,8 +1,10 @@
 import { useNavigation } from "@react-navigation/native";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-const EventItem = ({ id, name, description, qrCode }) => {
-  const navigation = useNavigation();
+type EventItemProps = { id: number | string; name: string; description?: string; qrCode?: string };
+
+const EventItem = ({ id, name, description, qrCode }: EventItemProps) => {
+  const navigation = useNavigation<any>();
   return (
     <TouchableOpacity
       style={styles.card}
