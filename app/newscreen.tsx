@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   text: {
-    color: "white",
+    color: "black",
   },
 });
 

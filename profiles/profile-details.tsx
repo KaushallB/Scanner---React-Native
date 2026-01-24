@@ -15,7 +15,7 @@ const ProfileDetailScreen = () => {
       headerTitleAlign: "center",
       headerLeft: () => (
         <HeaderBackButton
-          tintColor="white"
+          tintColor="black"
           onPress={() => navigation.goBack()}
         />
       ),
@@ -32,11 +32,11 @@ const ProfileDetailScreen = () => {
 const styles = StyleSheet.create({
   screen: {
     padding: 40,
-    backgroundColor: '#05172a',
+    backgroundColor: '#ffffff',
     flex: 1,
   },
   text: {
-    color: "white",
+    color: "black",
     fontSize: 20,
   },
 });

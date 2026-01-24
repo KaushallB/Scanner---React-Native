@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, Button, StyleSheet, ScrollView, Alert, Image, TouchableOpacity } from 'react-native';
+import { useThemeColor } from '@/hooks/use-theme-color';
 
 const QRGeneratorScreen = () => {
   const [qrType, setQrType] = useState('text');
@@ -157,10 +158,15 @@ const QRGeneratorScreen = () => {
     }
   };
 
+  const background = useThemeColor({}, 'background');
+  const textColor = useThemeColor({}, 'text');
+  const inputBg = useThemeColor({ light: '#ffffff', dark: '#0b1220' }, 'background');
+  const buttonBg = useThemeColor({ light: '#f3f4f6', dark: '#0f1724' }, 'background');
+
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView style={[styles.container, { backgroundColor: background }]}> 
       <Text style={styles.title}>QR Code Generator</Text>
-      <Text style={styles.label}>Select QR Code Type:</Text>
+      <Text style={[styles.label, { color: textColor }]}>Select QR Code Type:</Text>
       <View style={styles.typeButtons}>
         {[
           { label: 'Plain Text', value: 'text' },
@@ -171,26 +177,26 @@ const QRGeneratorScreen = () => {
         ].map((type) => (
           <TouchableOpacity
             key={type.value}
-            style={[styles.typeButton, qrType === type.value && styles.selectedTypeButton]}
+            style={[styles.typeButton, qrType === type.value && styles.selectedTypeButton, { backgroundColor: buttonBg }]}
             onPress={() => setQrType(type.value)}
           >
-            <Text style={[styles.typeButtonText, qrType === type.value && styles.selectedTypeButtonText]}>
+            <Text style={[styles.typeButtonText, qrType === type.value && styles.selectedTypeButtonText, { color: textColor }]}>
               {type.label}
             </Text>
           </TouchableOpacity>
         ))}
       </View>
       {renderInputs()}
-      <Text style={styles.label}>QR Code Color:</Text>
+      <Text style={[styles.label, { color: textColor }]}>QR Code Color:</Text>
       <TextInput
-        style={styles.input}
+        style={[styles.input, { backgroundColor: inputBg, color: textColor }]}
         placeholder="black"
         value={fillColor}
         onChangeText={setFillColor}
       />
-      <Text style={styles.label}>Background Color:</Text>
+      <Text style={[styles.label, { color: textColor }]}>Background Color:</Text>
       <TextInput
-        style={styles.input}
+        style={[styles.input, { backgroundColor: inputBg, color: textColor }]}
         placeholder="white"
         value={backColor}
         onChangeText={setBackColor}
@@ -221,23 +227,21 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
-    backgroundColor: '#222',
   },
   title: {
     fontSize: 24,
-    color: 'white',
+    color: 'black',
     textAlign: 'center',
     marginTop: 20,
     marginBottom: 20,
   },
   label: {
-    color: 'white',
     fontSize: 16,
     marginBottom: 5,
     fontWeight: 'bold',
   },
   sectionTitle: {
-    color: 'white',
+    color: 'black',
     fontSize: 18,
     fontWeight: 'bold',
     marginTop: 15,
@@ -251,7 +255,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   typeButton: {
-    backgroundColor: '#444',
+    backgroundColor: '#f3f4f6',
     padding: 10,
     borderRadius: 5,
     margin: 5,
@@ -259,26 +263,28 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   selectedTypeButton: {
-    backgroundColor: '#666',
+    backgroundColor: '#e5e7eb',
   },
   typeButtonText: {
-    color: 'white',
+    color: 'black',
     fontSize: 14,
   },
   selectedTypeButtonText: {
     fontWeight: 'bold',
   },
   picker: {
-    color: 'white',
-    backgroundColor: '#333',
+    color: 'black',
+    backgroundColor: '#f3f4f6',
     marginBottom: 10,
   },
   input: {
-    backgroundColor: '#333',
-    color: 'white',
+    backgroundColor: '#ffffff',
+    color: 'black',
     padding: 10,
     marginBottom: 10,
     borderRadius: 5,
+    borderWidth: 1,
+    borderColor: '#e5e7eb',
   },
   qrImage: {
     width: 250,

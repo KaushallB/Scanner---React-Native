@@ -1,12 +1,15 @@
 import { useNavigation } from "@react-navigation/native";
 import { Button, StyleSheet, Text, View } from "react-native";
+import { useThemeColor } from '@/hooks/use-theme-color';
 
 const ProfileScreen = () => {
   const navigation = useNavigation<any>();
+  const background = useThemeColor({}, 'background');
+  const textColor = useThemeColor({}, 'text');
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}> Profile Screen </Text>
+    <View style={[styles.container, { backgroundColor: background }] }>
+      <Text style={[styles.text, { color: textColor }]}> Profile Screen </Text>
       <Button
         title="Profile"
         onPress={() => navigation.navigate("Profile", { profileId: 1 })}
@@ -18,11 +21,11 @@ const ProfileScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#05172a",
+    backgroundColor: "#ffffff",
     padding: 20,
   },
   text: {
-    color: "white",
+    color: "black",
     fontSize: 20,
     marginBottom: 20,
   },

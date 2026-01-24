@@ -9,7 +9,7 @@ import {
 import { createDrawerNavigator, DrawerItemList, DrawerItem } from '@react-navigation/drawer';
 import { HeaderBackButton } from "@react-navigation/elements";
 import { createStackNavigator } from "@react-navigation/stack";
-import { SafeAreaView, View, Linking, Image } from 'react-native';
+import { SafeAreaView, View, Linking, Image, Text, StyleSheet } from 'react-native';
 import Scanner from "../app/scanner";
 import {
   homeNavOptions,
@@ -36,7 +36,7 @@ const HomeStack = () => (
         ...homeNavOptions({ navigation }),
         headerLeft: () => (
           <HeaderBackButton
-            tintColor="white"
+            tintColor="black"
             onPress={() => navigation.goBack()}
           />
         ),
@@ -76,8 +76,8 @@ const TabNavigator = () => {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarStyle: { backgroundColor: '#222' },
-        tabBarActiveTintColor: 'white',
+        tabBarStyle: { backgroundColor: 'white' },
+        tabBarActiveTintColor: 'black',
         tabBarInactiveTintColor: 'gray',
       }}
     >
@@ -115,7 +115,7 @@ export const MyDrawer = () => {
       drawerContent={(props) => {
         return (
           <SafeAreaView
-            style={{ flex: 1, paddingTop: 20, backgroundColor: "#05172a" }}
+            style={{ flex: 1, paddingTop: 20, backgroundColor: 'white' }}
           >
             <View
               style={{
@@ -129,6 +129,7 @@ export const MyDrawer = () => {
                 source={require("../assets/images/logo.png")}
               />
             </View>
+
             <DrawerItemList {...props} />
             <DrawerItem
               label="More Info"
@@ -136,47 +137,30 @@ export const MyDrawer = () => {
                 Linking.openURL("https://kaushalbikramgajmer.com.np/")
               }
               icon={() => (
-                <Ionicons name="information" size={22} color="white" />
+                <Ionicons name="information" size={22} color="black" />
               )}
+              labelStyle={{ color: 'black' }}
             />
           </SafeAreaView>
         );
       }}
       screenOptions={{
         headerShown: false,
-        drawerActiveTintColor: "white",
-        drawerInactiveTintColor: "#cbd5e1",
-        drawerActiveBackgroundColor: "#1e293b",
+        drawerActiveTintColor: "black",
+        drawerInactiveTintColor: "black",
+        drawerActiveBackgroundColor: "lightgray",
       }}
     >
       <Drawer.Screen
-        name="Home"
-        component={HomeStack}
+        name="Main"
+        component={TabNavigator}
         options={{
-          title: "Home",
-          drawerIcon: () => <Ionicons name="home" size={22} color="white" />,
-        }}
-      />
-      <Drawer.Screen
-        name="Scanner"
-        component={ScannerStack}
-        options={{
-          title: "Scanner",
-          drawerIcon: () => (
-            <Ionicons name="qr-code-outline" size={22} color="white" />
-          ),
-        }}
-      />
-      <Drawer.Screen
-        name="ProfileStack"
-        component={ProfileStack}
-        options={{
-          title: "Profile",
-          drawerIcon: () => (
-            <Ionicons name="person-outline" size={22} color="white" />
-          ),
+          title: "Main",
+          drawerIcon: () => <Ionicons name="home" size={22} color="black" />,
         }}
       />
     </Drawer.Navigator>
   );
 };
+
+const styles = StyleSheet.create({});

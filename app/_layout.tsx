@@ -11,14 +11,11 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 import { MyDrawer } from '../navigation/drawer';
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-        <MyDrawer />
-        <StatusBar style="auto" />
-      </ThemeProvider>
+      <MyDrawer />
+      <StatusBar style="auto" />
     </GestureHandlerRootView>
   );
 }

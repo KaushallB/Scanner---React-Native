@@ -3,6 +3,7 @@ import { useNavigation } from "@react-navigation/native";
 import { useEffect, useState } from "react";
 import { Button, StyleSheet, Text, Image, View, Modal, TouchableOpacity, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useThemeColor } from '@/hooks/use-theme-color';
 import { useFocusEffect } from '@react-navigation/native';
 import { useCallback } from 'react';
 import { Share, Linking } from 'react-native';
@@ -27,6 +28,10 @@ const HomeScreen = () => {
     setRefresh((prevState) => !prevState);
   };
 
+  const background = useThemeColor({}, 'background');
+  const textColor = useThemeColor({}, 'text');
+  const itemBg = useThemeColor({ light: '#f3f4f6', dark: '#0f1724' }, 'background');
+  const muted = useThemeColor({}, 'icon');
   useEffect(() => {
     fetchData();
   }, [refresh]);
@@ -281,7 +286,7 @@ const HomeScreen = () => {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: "#222",
+    backgroundColor: "#ffffff",
   },
 
   homeBox: {
@@ -296,18 +301,18 @@ const styles = StyleSheet.create({
   },
 
   menuText: {
-    color: "white",
+    color: "black",
     fontSize: 18,
   },
 
   text: {
-    color: "white",
+    color: "black",
     fontSize: 20,
     marginBottom: 10,
   },
 
   sectionTitle: {
-    color: "white",
+    color: "black",
     fontSize: 18,
     fontWeight: "bold",
     marginTop: 20,
@@ -319,7 +324,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
   },
   item: {
-    backgroundColor: "#333",
+    backgroundColor: "#f3f4f6",
     padding: 10,
     marginBottom: 10,
     borderRadius: 5,
@@ -332,13 +337,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   itemType: {
-    color: "white",
+    color: "black",
     fontSize: 16,
     fontWeight: 'bold',
     textTransform: 'uppercase',
   },
   itemDetail: {
-    color: "lightgray",
+    color: "#4b5563",
     fontSize: 12,
     marginTop: 2,
   },
@@ -349,19 +354,19 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.8)',
+    backgroundColor: 'rgba(0,0,0,0.4)',
     justifyContent: 'center',
     alignItems: 'center',
   },
   modalContent: {
-    backgroundColor: '#222',
+    backgroundColor: '#ffffff',
     padding: 20,
     borderRadius: 10,
     width: '90%',
     maxWidth: 400,
   },
   modalTitle: {
-    color: 'white',
+    color: '#111827',
     fontSize: 20,
     fontWeight: 'bold',
     textAlign: 'center',
@@ -378,7 +383,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   modalDetailText: {
-    color: 'white',
+    color: '#111827',
     fontSize: 14,
     marginBottom: 5,
   },
@@ -387,17 +392,17 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
   },
   modalButton: {
-    backgroundColor: '#444',
+    backgroundColor: '#e5e7eb',
     padding: 10,
     borderRadius: 5,
     minWidth: 80,
     alignItems: 'center',
   },
   deleteButton: {
-    backgroundColor: '#d32f2f',
+    backgroundColor: '#fca5a5',
   },
   modalButtonText: {
-    color: 'white',
+    color: '#111827',
     fontSize: 16,
   },
 });

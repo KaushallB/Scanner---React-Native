@@ -43,7 +43,7 @@ const QrCode = () => {
       />
       <View style={styles.buttonContainer}>
         <TouchableOpacity style={styles.button} onPress={toggleCameraFacing}>
-          <Ionicons name="camera-reverse" size={32} color="white" />
+          <Ionicons name="camera-reverse" size={32} color="black" />
         </TouchableOpacity>
       </View>
     </View>
@@ -81,6 +81,6 @@ const styles = StyleSheet.create({
     text: {
       fontSize: 24,
       fontWeight: 'bold',
-      color: 'white',
+      color: 'black',
     },
 });

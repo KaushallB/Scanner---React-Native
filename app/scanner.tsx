@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View, Button, TouchableOpacity, Alert } from "react-native";
+import { useThemeColor } from '@/hooks/use-theme-color';
 import { CameraView, CameraType, useCameraPermissions } from 'expo-camera';
 import { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
@@ -10,17 +11,19 @@ const Scanner = () => {
   const [permission, requestPermission] = useCameraPermissions();
   const [scanned, setScanned] = useState(false);
   const navigation = useNavigation();
+  const background = useThemeColor({}, 'background');
+  const textColor = useThemeColor({}, 'text');
 
   if (!permission) {
     // Camera permissions are still loading.
-    return <View style={styles.container}><Text style={styles.text}>Loading camera...</Text></View>;
+    return <View style={[styles.container, { backgroundColor: background }]}><Text style={[styles.text, { color: textColor }]}>Loading camera...</Text></View>;
   }
 
   if (!permission.granted) {
     // Camera permissions are not granted yet.
     return (
-      <View style={styles.container}>
-        <Text style={styles.message}>We need your permission to show the camera</Text>
+      <View style={[styles.container, { backgroundColor: background }]}> 
+        <Text style={[styles.message, { color: textColor }]}>We need your permission to show the camera</Text>
         <Button onPress={requestPermission} title="Grant Permission" />
       </View>
     );
@@ -94,7 +97,7 @@ const Scanner = () => {
   };
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: background }]}> 
       <CameraView style={styles.camera} 
         facing={facing}
         barcodeScannerSettings={{
@@ -104,10 +107,10 @@ const Scanner = () => {
       />
       <View style={styles.buttonContainer}>
         <TouchableOpacity style={styles.button} onPress={toggleCameraFacing}>
-          <Ionicons name="camera-reverse" size={32} color="white" />
+          <Ionicons name="camera-reverse" size={24} color="white" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.button} onPress={scanFromImage}>
-          <Ionicons name="image" size={32} color="white" />
+          <Ionicons name="image" size={24} color="white" />
         </TouchableOpacity>
       </View>
     </View>
@@ -131,22 +134,26 @@ const styles = StyleSheet.create({
     flex: 1,
     alignSelf: 'flex-end',
     alignItems: 'center',
+    backgroundColor: '#000',
+    padding: 10,
+    borderRadius: 28,
+    marginHorizontal: 12,
   },
   text: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: 'white',
+    color: 'black',
   },
   container: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#000',
+    backgroundColor: '#ffffff',
   },
   message: {
     textAlign: 'center',
     paddingBottom: 10,
-    color: 'white',
+    color: 'black',
     fontSize: 18,
   },
 });

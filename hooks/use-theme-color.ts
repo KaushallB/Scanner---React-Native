@@ -10,11 +10,12 @@ export function useThemeColor(
   props: { light?: string; dark?: string },
   colorName: keyof typeof Colors.light & keyof typeof Colors.dark
 ) {
-  const theme = useColorScheme() ?? 'light';
+  // For now, always use the light theme (user prefers plain white UI).
+  const theme: 'light' = 'light';
   const colorFromProps = props[theme];
 
   if (colorFromProps) {
-    return colorFromProps;
+    return colorFromProps as string;
   } else {
     return Colors[theme][colorName];
   }

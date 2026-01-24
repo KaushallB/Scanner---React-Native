@@ -5,8 +5,8 @@ type NavParam = { navigation?: any };
 
 export const homeNavOptions = ({ navigation }: NavParam) => {
   return {
-    headerTintColor: "#cbd5e1",
-    headerStyle: { backgroundColor: "#05172a" },
+    headerTintColor: "black",
+    headerStyle: { backgroundColor: "white" },
     headerTitle: "Home",
     headerTitleAlign: "center" as const,
     headerLeft: () => (
@@ -16,7 +16,7 @@ export const homeNavOptions = ({ navigation }: NavParam) => {
       <Ionicons
         name="menu-outline"
         size={32}
-        color="white"
+        color="black"
         onPress={() => navigation?.toggleDrawer?.()}
       />
     ),
@@ -25,20 +25,42 @@ export const homeNavOptions = ({ navigation }: NavParam) => {
 
 export const scannerNavOptions = ({ navigation }: NavParam) => {
   return {
-    headerTintColor: "#cbd5e1",
-    headerStyle: { backgroundColor: "#05172a" },
+    headerTintColor: "black",
+    headerStyle: { backgroundColor: "white" },
     headerTitle: "Scanner",
     headerTitleAlign: "center" as const,
     headerLeft: () => (
       <TouchableOpacity onPress={() => navigation?.toggleDrawer?.()}>
-        <Ionicons name="arrow-back" size={24} color="white" />
+        <Ionicons name="arrow-back" size={24} color="black" />
       </TouchableOpacity>
     ),
     headerRight: () => (
       <Ionicons
         name="menu-outline"
         size={32}
-        color="white"
+        color="black"
+        onPress={() => navigation?.toggleDrawer?.()}
+      />
+    ),
+  };
+};
+
+export const ProfileNavOptions = ({ navigation }: NavParam) => {
+  return {
+    headerTintColor: "black",
+    headerStyle: { backgroundColor: "white" },
+    headerTitle: "Profiles",
+    headerTitleAlign: "center" as const,
+    headerLeft: () => (
+      <TouchableOpacity onPress={() => navigation?.toggleDrawer?.()}>
+        <Ionicons name="arrow-back" size={24} color="black" />
+      </TouchableOpacity>
+    ),
+    headerRight: () => (
+      <Ionicons
+        name="menu-outline"
+        size={32}
+        color="black"
         onPress={() => navigation?.toggleDrawer?.()}
       />
     ),
