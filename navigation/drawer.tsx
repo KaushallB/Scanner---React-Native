@@ -6,17 +6,20 @@ import { Ionicons } from "@expo/vector-icons";
 import {
   createBottomTabNavigator,
 } from "@react-navigation/bottom-tabs";
+import { createDrawerNavigator, DrawerItemList, DrawerItem } from '@react-navigation/drawer';
 import { HeaderBackButton } from "@react-navigation/elements";
 import { createStackNavigator } from "@react-navigation/stack";
+import { SafeAreaView, View, Linking, Image } from 'react-native';
 import Scanner from "../app/scanner";
 import {
   homeNavOptions,
-  ProfileNavOptions,
   scannerNavOptions,
+  ProfileNavOptions,
 } from "./options";
 import HomeTabs from "./tabs";
 
 const Tab = createBottomTabNavigator();
+const Drawer = createDrawerNavigator();
 const Stack = createStackNavigator();
 
 const HomeStack = () => (
@@ -68,7 +71,7 @@ const ProfileStack = () => (
   </Stack.Navigator>
 );
 
-export const MyDrawer = () => {
+const TabNavigator = () => {
   return (
     <Tab.Navigator
       screenOptions={{
@@ -95,14 +98,6 @@ export const MyDrawer = () => {
         }}
       />
       <Tab.Screen
-        name="ProfileStack"
-        component={ProfileStack}
-        options={{
-          title: "Profile",
-          tabBarIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} />,
-        }}
-      />
-      <Tab.Screen
         name="QRGenerator"
         component={QRGeneratorScreen}
         options={{
@@ -111,5 +106,77 @@ export const MyDrawer = () => {
         }}
       />
     </Tab.Navigator>
+  );
+};
+
+export const MyDrawer = () => {
+  return (
+    <Drawer.Navigator
+      drawerContent={(props) => {
+        return (
+          <SafeAreaView
+            style={{ flex: 1, paddingTop: 20, backgroundColor: "#05172a" }}
+          >
+            <View
+              style={{
+                justifyContent: "center",
+                alignItems: "center",
+                height: 140,
+              }}
+            >
+              <Image
+                style={{ width: 100, resizeMode: "contain" }}
+                source={require("../assets/images/logo.png")}
+              />
+            </View>
+            <DrawerItemList {...props} />
+            <DrawerItem
+              label="More Info"
+              onPress={() =>
+                Linking.openURL("https://kaushalbikramgajmer.com.np/")
+              }
+              icon={() => (
+                <Ionicons name="information" size={22} color="white" />
+              )}
+            />
+          </SafeAreaView>
+        );
+      }}
+      screenOptions={{
+        headerShown: false,
+        drawerActiveTintColor: "white",
+        drawerInactiveTintColor: "#cbd5e1",
+        drawerActiveBackgroundColor: "#1e293b",
+      }}
+    >
+      <Drawer.Screen
+        name="Home"
+        component={HomeStack}
+        options={{
+          title: "Home",
+          drawerIcon: () => <Ionicons name="home" size={22} color="white" />,
+        }}
+      />
+      <Drawer.Screen
+        name="Scanner"
+        component={ScannerStack}
+        options={{
+          title: "Scanner",
+          drawerIcon: () => (
+            <Ionicons name="qr-code-outline" size={22} color="white" />
+          ),
+        }}
+      />
+      <Drawer.Screen
+        name="ProfileStack"
+        component={ProfileStack}
+        options={{
+          title: "Profile",
+          drawerIcon: () => (
+            <Ionicons name="person-outline" size={22} color="white" />
+          ),
+        }}
+      />
+    </Drawer.Navigator>
   );
 };
